@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just a Park? — The System of Lapangan Renon</title>
+<meta name="description" content="A photo essay on Lapangan Puputan Margarana, Renon, Denpasar, seen through four lenses: history, power, ecology and systems.">
+<meta property="og:title" content="Just a Park? — The System of Lapangan Renon">
+<meta property="og:description" content="A photo essay by David Mantzios.">
+<meta property="og:image" content="photos/DSC02085-1200.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f2e9;
+  --paper-2: #ece6d8;
+  --ink: #1f1e1b;
+  --ink-soft: #55524a;
+  --moss: #2f4a2c;
+  --moss-deep: #1b2b19;
+  --ochre: #b5832a;
+  --rule: rgba(31, 30, 27, .14);
+  --serif: "Source Serif 4", Georgia, serif;
+  --display: "Fraunces", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --measure: 680px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 1.15rem; line-height: 1.75;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--moss); text-decoration-color: rgba(47, 74, 44, .35); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ochre); }
+
+/* progress + nav */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--ochre); z-index: 60; }
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: 60px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+  background: rgba(246, 242, 233, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-100%); transition: transform .4s ease;
+  font-family: var(--sans); font-size: .78rem; letter-spacing: .04em;
+}
+.topbar.show { transform: none; }
+.topbar .brand { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0; color: var(--ink); text-decoration: none; }
+.topbar nav { display: flex; gap: 22px; }
+.topbar nav a { color: var(--ink-soft); text-decoration: none; text-transform: uppercase; }
+.topbar nav a span { color: var(--ochre); margin-right: 6px; }
+.topbar nav a.active, .topbar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end; color: #fbf8f1; overflow: hidden;
+}
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: drift 18s ease-out forwards; }
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14, 20, 12, .15) 0%, rgba(14, 20, 12, .05) 35%, rgba(14, 20, 12, .78) 100%);
+}
+.hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px 9vh; }
+.eyebrow { font-family: var(--sans); font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; opacity: .85; margin: 0 0 1.4rem; }
+.hero h1 {
+  font-family: var(--display); font-weight: 300; font-size: clamp(3.4rem, 11vw, 9.5rem);
+  line-height: .92; letter-spacing: -.02em; margin: 0;
+}
+.hero h1 em { font-style: italic; font-weight: 300; }
+.hero .sub { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(1.25rem, 2.4vw, 1.9rem); margin: 1.2rem 0 0; opacity: .95; }
+.hero .byline {
+  display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 2.6rem; padding-top: 1.2rem;
+  border-top: 1px solid rgba(251, 248, 241, .35);
+  font-family: var(--sans); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .9;
+}
+.scroll-cue {
+  position: absolute; z-index: 2; right: 32px; bottom: 9vh; writing-mode: vertical-rl;
+  font-family: var(--sans); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: #fbf8f1; opacity: .8; text-decoration: none;
+}
+.scroll-cue::after { content: ""; display: inline-block; width: 1px; height: 48px; background: currentColor; margin-top: 12px; animation: cue 2.2s ease-in-out infinite; }
+
+/* contents strip */
+.contents { max-width: 1180px; margin: 0 auto; padding: 72px 32px 24px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; border-bottom: 1px solid var(--rule); }
+.contents a { text-decoration: none; color: var(--ink); padding: 0 14px 22px 0; font-family: var(--sans); font-size: .8rem; line-height: 1.4; }
+.contents a span { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--ochre); font-weight: 300; margin-bottom: 6px; }
+.contents a:hover { color: var(--moss); }
+
+/* chapters */
+.chapter { padding: 110px 24px 40px; }
+.chapter-head { max-width: var(--measure); margin: 0 auto 56px; position: relative; }
+.chapter-num {
+  display: block; font-family: var(--display); font-weight: 300; font-size: 6.5rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px var(--ochre); margin-bottom: 18px;
+}
+.chapter-label { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--ochre); }
+.chapter h2 {
+  font-family: var(--display); font-weight: 300; font-size: clamp(2.3rem, 5vw, 3.6rem);
+  line-height: 1.05; letter-spacing: -.015em; margin: .5rem 0 0; color: var(--moss-deep);
+}
+.prose { max-width: var(--measure); margin: 0 auto; }
+.prose p { margin: 0 0 1.5rem; hyphens: auto; }
+.prose p.lead::first-letter {
+  float: left; font-family: var(--display); font-weight: 300; font-size: 5.2rem; line-height: .82;
+  padding: .3rem .7rem 0 0; color: var(--moss);
+}
+
+/* figures */
+.fig { margin: 0; }
+.fig img { width: 100%; height: auto; cursor: zoom-in; background: var(--paper-2); }
+.fig figcaption { font-family: var(--sans); font-size: .8rem; line-height: 1.5; color: var(--ink-soft); margin-top: 12px; display: flex; gap: 12px; }
+.fig-no { color: var(--ochre); font-weight: 600; flex: none; }
+.fig.wide { width: min(1180px, calc(100vw - 48px)); margin: 4.5rem 0 4.5rem 50%; transform: translateX(-50%); }
+.fig.inset { margin: 3.5rem -60px; }
+.diptych { width: min(1180px, calc(100vw - 48px)); margin: 4.5rem 0 4.5rem 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.diptych.reveal { transform: translateX(-50%) translateY(28px); }
+.diptych.reveal.in { transform: translateX(-50%); }
+.fig.wide.reveal { transform: translateX(-50%) translateY(28px); }
+.fig.wide.reveal.in { transform: translateX(-50%); }
+
+/* stat */
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin: 3.5rem 0; padding: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stat-num { font-family: var(--display); font-weight: 300; font-size: 5.5rem; line-height: 1; color: var(--moss); }
+.stat-text { font-family: var(--sans); font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+
+/* interludes */
+.interlude { background: var(--moss-deep); color: #efe9da; padding: 120px 24px; margin-top: 60px; text-align: center; }
+.interlude p {
+  max-width: 820px; margin: 0 auto; font-family: var(--display); font-style: italic; font-weight: 300;
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.3;
+}
+.interlude p::before { content: ""; display: block; width: 40px; height: 1px; background: var(--ochre); margin: 0 auto 36px; }
+.interlude em { font-style: italic; }
+
+/* closing image */
+.finale { position: relative; height: 92vh; min-height: 520px; overflow: hidden; margin: 90px 0 0; }
+.finale img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.finale::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,20,12,0) 50%, rgba(14,20,12,.65) 100%); pointer-events: none; }
+.finale figcaption { position: absolute; z-index: 2; left: 32px; bottom: 28px; color: #fbf8f1; font-family: var(--sans); font-size: .8rem; display: flex; gap: 12px; }
+
+/* sources */
+.sources { background: var(--paper-2); padding: 110px 24px 120px; }
+.sources-inner { max-width: 860px; margin: 0 auto; }
+.sources h2 { font-family: var(--display); font-weight: 300; font-size: 2.6rem; margin: .4rem 0 2.5rem; color: var(--moss-deep); }
+.sources ol { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+.sources li {
+  counter-increment: s; position: relative; padding: 18px 0 18px 56px; border-top: 1px solid var(--rule);
+  font-family: var(--sans); font-size: .88rem; line-height: 1.6; color: var(--ink-soft); overflow-wrap: anywhere;
+}
+.sources li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-family: var(--display); font-size: 1.2rem; color: var(--ochre); }
+
+footer { background: var(--moss-deep); color: #cfc8b6; padding: 56px 32px; font-family: var(--sans); font-size: .8rem; letter-spacing: .06em; }
+footer .inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer .mark { font-family: var(--display); font-size: 1.4rem; color: #fbf8f1; letter-spacing: 0; }
+footer a { color: #cfc8b6; }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(12, 14, 11, .94); display: none; align-items: center; justify-content: center; padding: 4vh 4vw; cursor: zoom-out; }
+.lightbox.open { display: flex; }
+.lightbox img { max-height: 92vh; width: auto; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+
+/* motion */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes drift { to { transform: scale(1); } }
+@keyframes cue { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .fig.wide.reveal, .diptych.reveal { opacity: 1; transition: none; }
+  .hero img, .scroll-cue::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 1000px) {
+  .topbar nav { display: none; }
+  .contents { grid-template-columns: repeat(4, 1fr); row-gap: 8px; }
+  .fig.inset { margin: 3rem 0; }
+}
+@media (max-width: 640px) {
+  body { font-size: 1.05rem; }
+  .hero-inner { padding: 0 22px 12vh; }
+  .scroll-cue { display: none; }
+  .contents { grid-template-columns: repeat(2, 1fr); padding: 48px 22px 16px; }
+  .chapter { padding: 80px 22px 24px; }
+  .chapter-num { font-size: 4.5rem; }
+  .diptych { grid-template-columns: 1fr; }
+  .stat { grid-template-columns: 1fr; gap: 10px; }
+  .stat-num { font-size: 4rem; }
+  .interlude { padding: 84px 22px; }
+  .finale { height: 70vh; }
+  .sources li { padding-left: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="topbar" id="topbar">
+  <a class="brand" href="#top">Just a Park?</a>
+  <nav id="nav"><a href="#opening"><span>00</span>Opening</a><a href="#history"><span>01</span>History</a><a href="#power"><span>02</span>Power</a><a href="#ecology"><span>03</span>Ecology</a><a href="#systems"><span>04</span>Systems</a><a href="#closing"><span>05</span>Closing</a><a href="#sources"><span>06</span>Sources</a></nav>
+</div>
+
+<header class="hero" id="top">
+  <img src="photos/DSC02085-2400.jpg" srcset="photos/DSC02085-1200.jpg 1200w, photos/DSC02085-2400.jpg 2400w" sizes="100vw" alt="The tree-lined path through Lapangan Renon leading to the Bajra Sandhi Monument" fetchpriority="high">
+  <div class="hero-inner">
+    <p class="eyebrow">A photo essay · Denpasar, Bali</p>
+    <h1>Just a <em>Park?</em></h1>
+    <p class="sub">The System of Lapangan Renon</p>
+    <div class="byline"><span>Words &amp; photographs by David Mantzios</span><span>Invisible Systems</span><span>Four lenses</span></div>
+  </div>
+  <a class="scroll-cue" href="#contents">Scroll</a>
+</header>
+
+<div class="contents" id="contents">
+  <a href="#opening"><span>00</span>The Single Story</a>
+  <a href="#history"><span>01</span>Historical / Deep Time</a>
+  <a href="#power"><span>02</span>Power</a>
+  <a href="#ecology"><span>03</span>Ecological / Environmental</a>
+  <a href="#systems"><span>04</span>Systems</a>
+  <a href="#closing"><span>05</span>The Story Reconsidered</a>
+  <a href="#sources"><span>06</span>Sources</a>
+</div>
+
+<main>
+<section class="chapter" id="opening">
+<header class="chapter-head reveal">
+<span class="chapter-num">00</span>
+<span class="chapter-label">Opening</span>
+<h2>The Single Story</h2>
+</header>
+<div class="prose">
+<p class="lead">Every weekend Lapangan renon gets filled with joggers, families, yoga groups and kids flying kites, with the Bajra Sandhi Monument in the middle of this park. Travel blogs call it a garden of peace, and government articles call it a symbol of Bali's independence. I grew up going there, and I always saw it the same way, as a calming place to have a drink, a smoke 😂, anything for that matter, and just relax. Something I will always remember about that place is the smell of fresh cut grass, and the kue putu from the grobaks. It was built to remember the 1906 Puputan Badung. That story isn't wrong, no, it's super simple actually, i would even say, it's way too simple. It doesn't explain why the field is where it is, who decides what happens there, and it doesn't even say how it connects to the rest of Denpasar. So, my question I decided to answer is: What does the calm public park story of Lapangan Renon actually hide, and what becomes visible if you were to look closer.</p>
+</div></section>
+<div class="interlude reveal"><p>So I went to the records to see how the field and the monument actually came to be.</p></div>
+<section class="chapter" id="history">
+<header class="chapter-head reveal">
+<span class="chapter-num">01</span>
+<span class="chapter-label">Lens 01</span>
+<h2>Historical / Deep Time</h2>
+</header>
+<div class="prose">
+<figure class="fig wide reveal"><img src="photos/DSC02121-1200.jpg" srcset="photos/DSC02121-1200.jpg 1200w, photos/DSC02121-2400.jpg 2400w" sizes="(min-width: 1100px) 1100px, 100vw" alt="The open field and the Bajra Sandhi Monument, seen from the edge of the park." loading="lazy" data-full="photos/DSC02121-2400.jpg"><figcaption><span class="fig-no">01</span>The open field and the Bajra Sandhi Monument, seen from the edge of the park.</figcaption></figure>
+<p class="lead">The most common version of this story starts in 1906 when the royal court of Badung was fighting Dutch forces during the puputan in Denpasar. (<a href="https://www.djkn.kemenkeu.go.id/artikel/baca/13016/Mengenal-Sejarah-dan-Mengenang-Perjuangan-Masyarakat-Bali-di-Monumen-Bajra-Sandhi.html" target="_blank" rel="noopener">DJKN, Bajra Sandhi history (2020)</a>) A lot of people treat the field and monument as an important part and memorial to that time, and the museum shows bali's history as a long line from the Majapahit era all the way to independence.(<a href="https://inivie.com/discover-bali/bajra-sandhi-monument-miniature-of-balinese-historical-heritage" target="_blank" rel="noopener">iNi ViE</a>) That version also explains why the actual site is called a place of struggle. But the entire story starts with one event and skips decades where the area became administrative and a public space.</p>
+<p>After looking at some of the changes over time it shows that the field's meaning is really built in layers. Its open form, (the one seen everyday) came more from planning decisions, the monument came way later (<a href="https://www.djkn.kemenkeu.go.id/kanwil-balinusra/baca-artikel/16446/Lapangan-Puputan-Margarana-Renon.html" target="_blank" rel="noopener">DJKN</a>) when independence was started, and its current role for exercise and Car Free Day is the most recent layer you can see. Every one of these changes was made by government choices as well as history, which is also why the same land is more remembered as a battlefield and a daily park at the same time.</p>
+<p>What this shows is that the field is not just some random relic. The history it has is still being made and designed by the people who use it every day on a random sunday morning, Reconsidering the monument's story also changes how I see the field: I have been going to renon for most of my life, I always saw it as a nice calm space to have a drink and relax, but after looking deeper into it I realized that this open green field isnt empty of history, it's history sits in what people are actually doing there now.</p>
+<p>I only found out about the name by accident. Back in grade 8 I was taking photos in Renon with a friend, and when we got talking about the place, my friend mentioned it was named after 1946, not 1906 like I had always thought. I realised I had never actually checked.</p>
+<p>While Renon was a battlefield, and is now a memorable note to that. It is a place where people connect, and I would say that's one of the most important historical moments renon has and will ever have.</p>
+<figure class="fig inset reveal"><img src="photos/DSC02119-1200.jpg" srcset="photos/DSC02119-1200.jpg 1200w, photos/DSC02119-2400.jpg 2400w" sizes="(min-width: 1100px) 1100px, 100vw" alt="The plaque at the entrance: Lapangan Puputan Margarana, Niti Mandala Denpasar." loading="lazy" data-full="photos/DSC02119-2400.jpg"><figcaption><span class="fig-no">02</span>The plaque at the entrance: Lapangan Puputan Margarana, Niti Mandala Denpasar.</figcaption></figure>
+</div></section>
+<div class="interlude reveal"><p>Once I knew the name came from a later battle, I started asking a different question: who decides what this place becomes now?</p></div>
+<section class="chapter" id="power">
+<header class="chapter-head reveal">
+<span class="chapter-num">02</span>
+<span class="chapter-label">Lens 02</span>
+<h2>Power</h2>
+</header>
+<div class="prose">
+<p class="lead">Look at any photo of Renon and all you'll see is open grass, a jogging track, and a monument in the middle. It looks like a space that belongs to everyone, as a public park should no? But the field sits in Niti Mandala, the civic and administrative centre of denpasar, and it's surrounded by government buildings (What's new Indonesia, 2025). Its shape, its rules, goddamn even the value of the land around it come from the decisions made by people visitors never even get to see.</p>
+<figure class="fig inset reveal"><img src="photos/DSC02098-1200.jpg" srcset="photos/DSC02098-1200.jpg 1200w, photos/DSC02098-2400.jpg 2400w" sizes="(min-width: 1100px) 1100px, 100vw" alt="“Dilarang berjualan di sekitar tempat ini” — no selling around this area. Dinas Tramtib dan Satpol PP, Kota Denpasar." loading="lazy" data-full="photos/DSC02098-2400.jpg"><figcaption><span class="fig-no">03</span>“Dilarang berjualan di sekitar tempat ini” — no selling around this area. Dinas Tramtib dan Satpol PP, Kota Denpasar.</figcaption></figure>
+<p>The clearest sign of power is a rule you can actually notice. Vendors arent allowed to sell inside the field, so they all setup along the edge of the park instead, this is to apparently "keep the grounds clean" (Priyatna DJKN, 2023). That rule protects the tidy, ceremonial look of the area, but it also pushes small traders to the margins, literally. At the same time, What's New Indonesia talks about food stalls and bands on weekends, so the rule seems to be able to bend depending on time or event going on. Neither one of these sources seem to say who enforces this, which just shows how sketchy and hidden the decision makers really are.</p>
+<p>Money is a big part of it too. Vianthi and Suartika (2025) found that land on Jalan Raya Puputan, right next to the field, is worth so much more than land on other nearby roads, because the field sits in the core of the government centre. So a "public" park also benefits the landowners and businesses next to it. The study doesn't really look into who loses out from higher land prices, so I can't confidently say whether renters or small shops get pushed out, but that's still a question the "public park" story never even brings up.</p>
+<p>This isn't a story with some secret villain. The government gives Denpasar a free open space that thousands of people use. And the vendor rule does infact keep it really clean. But power here works through rules and priorities, what the space should look like, who can sell there, and whose story the monument tells. The people whose interests are easiest to overlook are the vendors at the edge, the ones you buy a drink from and don't think twice about. I haven't talked to any of them yet, so I only know them from watching. Day and night they sell terang bulan, gorengan, siomay and batagor, and a lot of kue ape and kue cubit.</p>
+</div></section>
+<div class="interlude reveal"><p>The rule that keeps the grass clean also pushes the trade and the litter to the edges, and the edges are where the water goes. So I followed the water.</p></div>
+<section class="chapter" id="ecology">
+<header class="chapter-head reveal">
+<span class="chapter-num">03</span>
+<span class="chapter-label">Lens 03</span>
+<h2>Ecological / Environmental</h2>
+</header>
+<div class="prose">
+<p class="lead">Lapangan Renon is seen as a park for the people, but honestly it's a made landscape. All of it is managed by SOMEONE. The lawn has to be mown and watered, the trees have to be planted, and the drains and the paved paths (<a href="https://whatsnewindonesia.com/bali/why-you-should-visit-renon" target="_blank" rel="noopener">What's New Indonesia</a>) had to be laid there to shape how the people move around the park. Nothing here is really untouched or timeless. What looks natural to some is actually something people manage everyday. But maybe in a way that makes it even more special. The field depends on water from the city supply or groundwater, on maintenance work, and the drainage system that takes all the rain away from the paths there. The open and unpaved areas of the park let rain soak in rather than run off the roads, and the trees and grass help cool the air. The impacts of this park are both good and bad, The green space gives the locals somewhere to go to unwind or maybe chill and hangout. But lawn chemicals and the INSANE amount of litter can drain into the waterways that are around the park (I went there and on the side of the park there is a HUGE amount of litter) and the grass and trees also draw a bit of the water supply that is already quite limited here in bali. So basically the assumption I want to test is that a park with trees is 100% good for the environment. The evidence basically shows that the answer to that question highly depends on how the green space is maintained and what goes into it. On really hot days the litter by the drain smells really bad. The single story of the park as a calm and natural space really hides all the human labour it takes to actually keep it that "green". What this lens cannot show is how much water and chemicals use actually comes from the field.</p>
+<div class="diptych reveal"><figure class="fig"><img src="photos/DSC02116-1200.jpg" srcset="photos/DSC02116-1200.jpg 1200w, photos/DSC02116-2400.jpg 2400w" sizes="(min-width: 900px) 50vw, 100vw" alt="Litter collecting in the drain at the edge of the field." loading="lazy" data-full="photos/DSC02116-2400.jpg"><figcaption><span class="fig-no">04</span>Litter collecting in the drain at the edge of the field.</figcaption></figure><figure class="fig"><img src="photos/DSC02110-1200.jpg" srcset="photos/DSC02110-1200.jpg 1200w, photos/DSC02110-2400.jpg 2400w" sizes="(min-width: 900px) 50vw, 100vw" alt="The drainage channel running between the path and the park." loading="lazy" data-full="photos/DSC02110-2400.jpg"><figcaption><span class="fig-no">05</span>The drainage channel running between the path and the park.</figcaption></figure></div>
+</div></section>
+<div class="interlude reveal"><p>The drains, the water and the land prices all connect back to the same place, so the next question was how these pieces fit together.</p></div>
+<section class="chapter" id="systems">
+<header class="chapter-head reveal">
+<span class="chapter-num">04</span>
+<span class="chapter-label">Lens 04</span>
+<h2>Systems</h2>
+</header>
+<div class="prose">
+<p class="lead">Across all my lenses, one pattern was super visible. Lapangan Renon looks like it just simply exists, but almost everything about it comes from decisions about land. The history lens showed that the sites meaning was made in layers, from the struggle it had to the monument that was made in 2003. The power lens showed that all those layers placed the field at the center of Denpasar's government district. The ecology lens showed that keeping it green depends on lots of water, drainage systems, and constant human work. These parts all depend on each other. Because the field sits in the government core, land beside it is worth much more than land on any other road (Vianthi &amp; Suartika, 2025) The history that gives the site its importance also turns it into an economic asset. Meanwhile, across Denpasar, rice fields and green space are being tuned into housing and shops, and around Renon you can see the construction happening too. Triadi et al. (2026) link this directly to more runoff, with the city's biggest possible flood growing about 57% since the 2000s. This creates a reinforcing loop, as green space disappears, open ground places like Renon become much more valuable, and this can raise the prices for land and the development pressure. This removes even more green space elsewhere, though my sources don't measure this loop, so it's a pattern I see the evidence pointing toward. There are some trade-offs too. Like for example the vendor ban keeps the field clean and ceremonial, but in return it moves trade and litter to the edges, next to the drains that already have a hard time working in floods. The ICOMOS report on the subak shows a much different model, where farmers share water through Tri Hita Karana. Renon's water is managed from the top by the government. Neither is good or bad, but they show that how water is managed also can be another question about who has power. What I couldn't get to see by studying is that Renon is a node in a much bigger system. Denpasar's history, its land market, and its water problems all meet there, and the calm, green look of the park is the result of that system. The park itself gets renovated often, because they always keep it nice and renovated, and that upkeep is part of why it still looks so calm.</p>
+<aside class="stat reveal"><span class="stat-num">57%</span><span class="stat-text">growth in Denpasar’s biggest possible flood since the 2000s, linked to green space being built over (Triadi et al., 2026).</span></aside>
+</div></section>
+<div class="interlude reveal"><p>So the park I thought I knew is the result of a long system. That changes what I thought I was looking at, and what I still need to find out.</p></div>
+<section class="chapter" id="closing">
+<header class="chapter-head reveal">
+<span class="chapter-num">05</span>
+<span class="chapter-label">Closing</span>
+<h2>The Story Reconsidered</h2>
+</header>
+<div class="prose">
+<p class="lead">So, I started out thinking Lapangan Renon was only a calm public park with a monument to seeing it as Bali's struggle in the middle. I originally assumed it existed because of the 1906 Puputan Badung, and that its most important meaning was as a memorial to resistance. Now looking closer, I ofcourse still think the memorial matters, but I was wrong about where it comes from. The field takes its name from the 1946 Puputan Margarana, and the monument was built decades later, it was made in 2001 or 2003 depending on the source. Its shape came from government decisions, and the land around it is much more valuable because of its place in the government centre. I was also wrong to think the park just belongs to everyone. The vendor rule protects its clean look but it also pouches trade and litter to the edges of the park, and that has its own true cost. Some of my assumptions i had did hold up, but most didnt. What i still dont know and would love to find out is who runs the field day to day, where its water comes from, and how the vendors themselves actually see the rules renon has in place against them. My audience doesnt need to decide if the park is good or bad. I just mainly want people to actually see and notice that the calm green space they walk through is there because of the choices that were made, and ask who made those choices. Even so, I still see the park as a calm, safe space, and I'd still go there to relax. But now I also see the systems and the deeper meaning behind it.</p>
+</div></section>
+</main>
+
+<figure class="finale">
+  <img src="photos/DSC02145-1200.jpg" srcset="photos/DSC02145-1200.jpg 1200w, photos/DSC02145-2400.jpg 2400w" sizes="100vw" alt="The Bajra Sandhi Monument among the palms at dusk" loading="lazy" data-full="photos/DSC02145-2400.jpg">
+  <figcaption><span class="fig-no">06</span>The Bajra Sandhi Monument at dusk.</figcaption>
+</figure>
+
+<section class="sources" id="sources">
+  <div class="sources-inner">
+    <span class="chapter-label">06 · References</span>
+    <h2>Sources</h2>
+    <ol><li>KPKNL Denpasar, Ministry of Finance (2020). Mengenal Sejarah dan Mengenang Perjuangan Masyarakat Bali di Monumen Bajra Sandhi. DJKN. <a href="https://www.djkn.kemenkeu.go.id/artikel/baca/13016/Mengenal-Sejarah-dan-Mengenang-Perjuangan-Masyarakat-Bali-di-Monumen-Bajra-Sandhi.html" target="_blank" rel="noopener">https://www.djkn.kemenkeu.go.id/artikel/baca/13016/Mengenal-Sejarah-dan-Mengenang-Perjuangan-Masyarakat-Bali-di-Monumen-Bajra-Sandhi.html</a></li><li>Priyatna, S. A. (2023). Lapangan Puputan Margarana Renon. DJKN Bali-Nusa Tenggara. <a href="https://www.djkn.kemenkeu.go.id/kanwil-balinusra/baca-artikel/16446/Lapangan-Puputan-Margarana-Renon.html" target="_blank" rel="noopener">https://www.djkn.kemenkeu.go.id/kanwil-balinusra/baca-artikel/16446/Lapangan-Puputan-Margarana-Renon.html</a></li><li>iNi ViE (2023). Bajra Sandhi Monument: Miniature of Balinese Historical Heritage. <a href="https://inivie.com/discover-bali/bajra-sandhi-monument-miniature-of-balinese-historical-heritage" target="_blank" rel="noopener">https://inivie.com/discover-bali/bajra-sandhi-monument-miniature-of-balinese-historical-heritage</a></li><li>wbilly (2025). Why you should visit Renon. What's New Indonesia. <a href="https://whatsnewindonesia.com/bali/ultimate-guide/why-you-should-visit-renon" target="_blank" rel="noopener">https://whatsnewindonesia.com/bali/ultimate-guide/why-you-should-visit-renon</a></li><li>Vianthi, N. P. Y. L., &amp; Suartika, G. A. M. (2025). The impact of the existence of Renon Field as a public open space on the value of surrounding land. ASTONJADRO, 14(2), 606–625. <a href="https://ejournal.uika-bogor.ac.id/index.php/ASTONJADRO/article/view/17705" target="_blank" rel="noopener">https://ejournal.uika-bogor.ac.id/index.php/ASTONJADRO/article/view/17705</a></li><li>Wirayuda, I. K. A. K., Widayani, P., &amp; Sekaranom, A. B. (2023). Urban green space analysis and its effect on the surface urban heat island phenomenon in Denpasar City, Bali. Forest and Society, 7(1). <a href="https://doaj.org/article/2f6f237ebba145109d76fa6d5adddb8a" target="_blank" rel="noopener">https://doaj.org/article/2f6f237ebba145109d76fa6d5adddb8a</a></li><li>Triadi, I. N. S., Andayani, K. W., Mudhina, M., &amp; Parwita, I. G. L. M. (2026). The Badung River level capacity due to probable maximum flood in Denpasar City. Jurnal Ilmiah Telsinas, 9(2), 138–149. <a href="https://doi.org/10.38043/telsinas.v9i2.7724" target="_blank" rel="noopener">https://doi.org/10.38043/telsinas.v9i2.7724</a></li><li>Kajian Efektivitas Sumur Resapan di Kecamatan Denpasar Barat. Paduraksa, Warmadewa University. <a href="https://ejournal.warmadewa.ac.id/index.php/paduraksa/article/view/5751" target="_blank" rel="noopener">https://ejournal.warmadewa.ac.id/index.php/paduraksa/article/view/5751</a> (author and year still needed)</li><li>ICOMOS (2012). Evaluation of the nomination of the Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy. UNESCO World Heritage Centre. <a href="https://whc.unesco.org/document/152004" target="_blank" rel="noopener">https://whc.unesco.org/document/152004</a></li></ol>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <span class="mark">Just a Park?</span>
+    <span>Words &amp; photographs © David Mantzios</span>
+    <span>Lapangan Puputan Margarana, Renon, Denpasar</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+(function () {
+  var bar = document.getElementById('progress');
+  var top = document.getElementById('topbar');
+  var hero = document.getElementById('top');
+  function onScroll() {
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+    top.classList.toggle('show', h.scrollTop > hero.offsetHeight - 80);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  var links = document.querySelectorAll('#nav a');
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.chapter, .sources').forEach(function (s) { spy.observe(s); });
+
+  var box = document.getElementById('lightbox');
+  var boxImg = box.querySelector('img');
+  document.querySelectorAll('.fig img, .finale img').forEach(function (im) {
+    im.addEventListener('click', function () {
+      boxImg.src = im.dataset.full || im.src;
+      boxImg.alt = im.alt;
+      box.classList.add('open');
+    });
+  });
+  box.addEventListener('click', function () { box.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
